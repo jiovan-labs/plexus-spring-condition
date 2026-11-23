@@ -27,12 +27,11 @@ import org.springframework.core.annotation.AnnotationAttributes;
 import org.springframework.core.annotation.MergedAnnotation;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.type.AnnotatedTypeMetadata;
-import org.springframework.core.type.AnnotationMetadata;
-import org.springframework.core.type.classreading.AnnotationMetadataUtils;
 import org.springframework.util.Assert;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnMultipleCandidates;
+import com.jiovan.plexus.spring.condition.util.ConditionMetadataUtils;
 
 
 /**
@@ -64,15 +63,12 @@ public class OnMultipleCandidatesCondition extends SpringBootCondition {
             return ConditionOutcome.noMatch(builder.because("annotation attributes of metadata is empty"));    // $NON-NLS-1$
         }
         List<ConditionMessage> matched = new ArrayList<>(), unmatched = new ArrayList<>();
-        if (metadata instanceof AnnotationMetadata instance) {
-            MergedAnnotation<?> newAnnotation = MergedAnnotation.of(ConditionalOnSingleCandidate.class, attributes);
-            AnnotationMetadata newMetadata = AnnotationMetadataUtils.renewMetadataAnnotationQuietly(instance, newAnnotation);
-            Assert.notNull(newMetadata, "AnnotationMetadata cloned can not be null");
-            SpringBootCondition condition = new OnBeanCondition();
-            ConditionOutcome outcome = condition.getMatchOutcome(context, newMetadata);
-            Assert.notNull(condition, "Condition outcome which be invoked can not be null");
-            (outcome.isMatch() ? unmatched : matched).add(outcome.getConditionMessage());
-        }
+        MergedAnnotation<?> newAnnotation = MergedAnnotation.of(ConditionalOnSingleCandidate.class, attributes);
+        AnnotatedTypeMetadata newMetadata = ConditionMetadataUtils.subMetadata(newAnnotation);
+        SpringBootCondition condition = new OnBeanCondition();
+        ConditionOutcome outcome = condition.getMatchOutcome(context, newMetadata);
+        Assert.notNull(condition, "Condition outcome which be invoked can not be null");
+        (outcome.isMatch() ? unmatched : matched).add(outcome.getConditionMessage());
         Assert.isTrue(!CollectionUtils.isEmpty(matched) || !CollectionUtils.isEmpty(unmatched), "Matched and unmatched messages could not both be empty");
         return CollectionUtils.isEmpty(matched) ? ConditionOutcome.noMatch(ConditionMessage.of(unmatched)) : ConditionOutcome.match(ConditionMessage.of(matched));
     }

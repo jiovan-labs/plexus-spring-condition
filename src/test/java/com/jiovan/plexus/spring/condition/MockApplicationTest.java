@@ -44,9 +44,13 @@ class MockApplicationTest {
     }
 
     @Test
-    void conditionalOnProperties() {
+    void conditionalOnAllProperties() {
         assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_ALL_PROPERTIES_BEAN);
         assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_ALL_PROPERTIES_MISMATCH_BEAN);
+    }
+
+    @Test
+    void conditionalOnAnyProperties() {
         assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_ANY_PROPERTIES_BEAN);
         assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_ANY_PROPERTIES_MISMATCH_BEAN);
     }
@@ -58,15 +62,21 @@ class MockApplicationTest {
     }
 
     @Test
-    void conditionalOnBooleanProperties() {
+    void conditionalOnAllBooleanProperties() {
         assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_ALL_BOOLEAN_PROPERTIES_BEAN);
         assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_ALL_BOOLEAN_PROPERTIES_MISMATCH_BEAN);
     }
 
     @Test
-    void conditionalOnExpressions() {
-        assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_EXPRESSIONS_BEAN);
-        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_EXPRESSIONS_MISMATCH_BEAN);
+    void conditionalOnAllExpressions() {
+        assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_ALL_EXPRESSIONS_BEAN);
+        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_ALL_EXPRESSIONS_MISMATCH_BEAN);
+    }
+
+    @Test
+    void conditionalOnAnyExpressions() {
+        assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_ANY_EXPRESSIONS_BEAN);
+        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_ANY_EXPRESSIONS_MISMATCH_BEAN);
     }
 
     @Test

@@ -48,8 +48,10 @@ class MockApplicationConfiguration {
     static final String CONDITIONAL_ON_MISSING_ALL_PROPERTIES_MISMATCH_BEAN = "conditionalOnMissingAllPropertiesMismatchBean";    // $NON-NLS-1$
     static final String CONDITIONAL_ON_ALL_BOOLEAN_PROPERTIES_BEAN = "conditionalOnAllBooleanPropertiesBean";    // $NON-NLS-1$
     static final String CONDITIONAL_ON_ALL_BOOLEAN_PROPERTIES_MISMATCH_BEAN = "conditionalOnAllBooleanPropertiesMismatchBean";    // $NON-NLS-1$
-    static final String CONDITIONAL_ON_EXPRESSIONS_BEAN = "conditionalOnExpressionsBean";    // $NON-NLS-1$
-    static final String CONDITIONAL_ON_EXPRESSIONS_MISMATCH_BEAN = "conditionalOnExpressionsMismatchBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_ALL_EXPRESSIONS_BEAN = "conditionalOnAllExpressionsBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_ALL_EXPRESSIONS_MISMATCH_BEAN = "conditionalOnAllExpressionsMismatchBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_ANY_EXPRESSIONS_BEAN = "conditionalOnAnyExpressionsBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_ANY_EXPRESSIONS_MISMATCH_BEAN = "conditionalOnAnyExpressionsMismatchBean";    // $NON-NLS-1$
     static final String CONDITIONAL_ON_CLASSES_BEAN = "conditionalOnClassesBean";    // $NON-NLS-1$
     static final String CONDITIONAL_ON_MISSING_ALL_CLASSES_BEAN = "conditionalOnMissingAllClassesBean";    // $NON-NLS-1$
     static final String CONDITIONAL_ON_CLASSES_MISMATCH_BEAN = "conditionalOnClassesMismatchBean";    // $NON-NLS-1$
@@ -136,21 +138,39 @@ class MockApplicationConfiguration {
         return new TestingStruct();
     }
 
-    @Bean(name = CONDITIONAL_ON_EXPRESSIONS_BEAN)
+    @Bean(name = CONDITIONAL_ON_ALL_EXPRESSIONS_BEAN)
     @ConditionalOnAllExpressions(value = {
         @ConditionalOnExpression("${mock.condition.enabled:false}"),
         @ConditionalOnExpression("'${mock.condition.mode:}' == 'on'")
     })
-    public TestingStruct conditionalOnExpressions() {
+    public TestingStruct conditionalOnAllExpressions() {
         return new TestingStruct();
     }
 
-    @Bean(name = CONDITIONAL_ON_EXPRESSIONS_MISMATCH_BEAN)
+    @Bean(name = CONDITIONAL_ON_ALL_EXPRESSIONS_MISMATCH_BEAN)
+    @ConditionalOnAllExpressions(value = {
+        @ConditionalOnExpression("${mock.condition.enabled:false}"),
+        @ConditionalOnExpression("${mock.condition.disabled:false}")
+    })
+    public TestingStruct conditionalOnAllExpressionsMismatch() {
+        return new TestingStruct();
+    }
+
+    @Bean(name = CONDITIONAL_ON_ANY_EXPRESSIONS_BEAN)
+    @ConditionalOnAnyExpressions(value = {
+        @ConditionalOnExpression("${mock.condition.absent:false}"),
+        @ConditionalOnExpression("'${mock.condition.mode:}' == 'on'")
+    })
+    public TestingStruct conditionalOnAnyExpressions() {
+        return new TestingStruct();
+    }
+
+    @Bean(name = CONDITIONAL_ON_ANY_EXPRESSIONS_MISMATCH_BEAN)
     @ConditionalOnAnyExpressions(value = {
         @ConditionalOnExpression("${mock.condition.absent:false}"),
         @ConditionalOnExpression("${mock.condition.disabled:false}")
     })
-    public TestingStruct conditionalOnExpressionsMismatch() {
+    public TestingStruct conditionalOnAnyExpressionsMismatch() {
         return new TestingStruct();
     }
 

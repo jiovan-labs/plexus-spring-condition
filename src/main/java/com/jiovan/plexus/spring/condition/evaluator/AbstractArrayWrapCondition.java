@@ -33,16 +33,13 @@ import org.springframework.core.annotation.AnnotationAttributes;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.core.annotation.MergedAnnotation;
 import org.springframework.core.type.AnnotatedTypeMetadata;
-import org.springframework.core.type.AnnotationMetadata;
-import org.springframework.core.type.MethodMetadata;
-import org.springframework.core.type.classreading.AnnotationMetadataUtils;
-import org.springframework.core.type.classreading.MethodMetadataUtils;
 import org.springframework.util.Assert;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 import com.jiovan.plexus.common.toolkit.constant.AssertMessageConst;
 import com.jiovan.plexus.common.toolkit.util.TypeUtilsWraps;
 import com.jiovan.plexus.spring.condition.util.ConditionBecauseUtils;
+import com.jiovan.plexus.spring.condition.util.ConditionMetadataUtils;
 import com.jiovan.plexus.spring.toolkit.util.BeanUtilsWraps;
 
 
@@ -95,17 +92,8 @@ public abstract class AbstractArrayWrapCondition<W extends Annotation, P extends
         Assert.notNull(conditions, "Primitive evaluator which be overrode can not be null");
         List<ConditionMessage> matched = new ArrayList<>(), unmatched = new ArrayList<>();
         for (AnnotationAttributes subAttribute : subAttributes) {
-            if (!(metadata instanceof AnnotationMetadata) && !(metadata instanceof MethodMetadata)) {
-                continue;
-            }
             MergedAnnotation<?> subAnnotation = MergedAnnotation.of(primitiveType, subAttribute);
-            AnnotatedTypeMetadata subMetadata;
-            if (metadata instanceof AnnotationMetadata) {
-                subMetadata = AnnotationMetadataUtils.renewMetadataAnnotationQuietly((AnnotationMetadata) metadata, subAnnotation);
-            } else {
-                subMetadata = MethodMetadataUtils.renewMetadataAnnotationQuietly((MethodMetadata) metadata, subAnnotation);
-            }
-            Assert.notNull(subMetadata, "AnnotatedTypeMetadata cloned can not be null");
+            AnnotatedTypeMetadata subMetadata = ConditionMetadataUtils.subMetadata(subAnnotation);
             for (SpringBootCondition condition : conditions) {
                 ConditionOutcome outcome = condition.getMatchOutcome(context, subMetadata);
                 Assert.notNull(condition, "Condition outcome which be overrode can not be null");
