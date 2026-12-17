@@ -29,8 +29,8 @@ import org.springframework.core.annotation.AnnotationAttributes;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.util.CollectionUtils;
+import com.jiovan.plexus.common.toolkit.util.EnvVariableWraps;
 import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
-import com.jiovan.plexus.common.toolkit.util.SystemUtilsWraps;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnMissingEnvironment;
 import com.jiovan.plexus.spring.condition.util.ConditionBecauseUtils;
 
@@ -67,7 +67,7 @@ public class OnMissingEnvironmentCondition extends SpringBootCondition {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("name")));    // $NON-NLS-1$
         }
         String quotation = StringUtilsWraps.quoteDouble(environment);
-        boolean unmatched = !SystemUtilsWraps.existsVariable(environment);
+        boolean unmatched = !EnvVariableWraps.existsVariable(environment);
         return unmatched ? ConditionOutcome.match(builder.notAvailable(quotation)) : ConditionOutcome.noMatch(builder.available(quotation));
     }
 }

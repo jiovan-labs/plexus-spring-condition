@@ -40,13 +40,12 @@ public abstract class ConditionHostnameUtils {
      * @param conditionClass the annotation class declaring the condition
      * @param attributeName the name of the annotation attribute being checked
      * @param hostname the expected host name or regular expression
-     * @param caseSensitive whether the comparison is case sensitive
+     * @param caseSensitive whether the comparison is case-sensitive
      * @param regex whether the expected value is a regular expression
      *
      * @return an outcome indicating whether the local host name matches the expected value
      */
     @Nonnull
-    @SuppressWarnings("DuplicatedCode")
     public static ConditionOutcome matchHostname(@Nonnull Class<? extends Annotation> conditionClass, @Nonnull String attributeName, @Nonnull String hostname, boolean caseSensitive, boolean regex) {
         ConditionMessage.Builder builder = ConditionMessage.forCondition(conditionClass);
         String exactHost = SystemUtils.getHostName();

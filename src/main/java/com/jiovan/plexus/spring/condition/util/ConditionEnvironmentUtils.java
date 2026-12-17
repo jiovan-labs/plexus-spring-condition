@@ -21,9 +21,9 @@ import java.lang.annotation.Annotation;
 import java.util.regex.Pattern;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import org.apache.commons.lang3.SystemUtils;
 import org.springframework.boot.autoconfigure.condition.ConditionMessage;
 import org.springframework.boot.autoconfigure.condition.ConditionOutcome;
+import com.jiovan.plexus.common.toolkit.util.EnvVariableWraps;
 import com.jiovan.plexus.common.toolkit.util.RegexUtilsWraps;
 import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 
@@ -40,21 +40,24 @@ public abstract class ConditionEnvironmentUtils {
      *
      * @param conditionClass the annotation class declaring the condition
      * @param attributeName the name of the annotation attribute being checked
-     * @param environmentName the name of the environment variable to read
+     * @param environmentName the name of the environment variable to read; {@code null} is returned when the name is blank
+     *                        or the variable is undefined, while a defined variable with an empty value yields {@code ""}
      * @param havingValue the expected value or regular expression
-     * @param caseSensitive whether the comparison is case sensitive
+     * @param caseSensitive whether the comparison is case-sensitive
      * @param regex whether the expected value is a regular expression
      *
      * @return an outcome indicating whether the environment variable matches the expected value
      */
     @Nonnull
-    @SuppressWarnings("DuplicatedCode")
-    public static ConditionOutcome matchEnvironment(@Nonnull Class<? extends Annotation> conditionClass, @Nonnull String attributeName, @Nonnull String environmentName, @Nullable String havingValue, boolean caseSensitive, boolean regex) {
+    public static ConditionOutcome matchEnvVariable(@Nonnull Class<? extends Annotation> conditionClass, @Nonnull String attributeName, @Nonnull String environmentName, @Nullable String havingValue, boolean caseSensitive, boolean regex) {
         ConditionMessage.Builder builder = ConditionMessage.forCondition(conditionClass);
         String quotation = StringUtilsWraps.quoteDouble(environmentName);
-        String environmentValue = SystemUtils.getEnvironmentVariable(environmentName, null);
+        String environmentValue = EnvVariableWraps.getVariable(environmentName);
         boolean matched;
         if (regex) {
+            if (environmentValue == null) {
+                return ConditionOutcome.noMatch(builder.notAvailable(quotation));
+            }
             Pattern pattern = RegexUtilsWraps.compilePattern(havingValue, caseSensitive ? 0 : Pattern.CASE_INSENSITIVE);
             if (pattern == null) {
                 return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute(attributeName)));

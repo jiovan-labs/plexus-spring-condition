@@ -69,7 +69,6 @@ public class OnMultipleCandidatesCondition extends SpringBootCondition {
         ConditionOutcome outcome = condition.getMatchOutcome(context, newMetadata);
         Assert.notNull(condition, "Condition outcome which be invoked can not be null");
         (outcome.isMatch() ? unmatched : matched).add(outcome.getConditionMessage());
-        Assert.isTrue(!CollectionUtils.isEmpty(matched) || !CollectionUtils.isEmpty(unmatched), "Matched and unmatched messages could not both be empty");
         return CollectionUtils.isEmpty(matched) ? ConditionOutcome.noMatch(ConditionMessage.of(unmatched)) : ConditionOutcome.match(ConditionMessage.of(matched));
     }
 }

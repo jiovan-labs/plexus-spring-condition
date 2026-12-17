@@ -33,7 +33,6 @@ import org.springframework.util.CollectionUtils;
 import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnMissingLocale;
 import com.jiovan.plexus.spring.condition.util.ConditionBecauseUtils;
-import lombok.extern.slf4j.Slf4j;
 
 
 /**
@@ -42,7 +41,6 @@ import lombok.extern.slf4j.Slf4j;
  * @author David Hsing
  */
 @Order(value = Ordered.LOWEST_PRECEDENCE - 1000)
-@Slf4j
 @SuppressWarnings("unused")
 public class OnMissingLocaleCondition extends SpringBootCondition {
     private static final Class<? extends Annotation> annotation = ConditionalOnMissingLocale.class;
@@ -57,6 +55,7 @@ public class OnMissingLocaleCondition extends SpringBootCondition {
      */
     @Nonnull
     @Override
+    @SuppressWarnings("DuplicatedCode")
     public ConditionOutcome getMatchOutcome(@Nonnull ConditionContext context, @Nonnull AnnotatedTypeMetadata metadata) {
         ConditionMessage.Builder builder = ConditionMessage.forCondition(annotation);
         AnnotationAttributes attributes = AnnotationAttributes.fromMap(metadata.getAnnotationAttributes(annotation.getName()));

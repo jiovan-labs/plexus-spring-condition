@@ -36,7 +36,6 @@ import com.jiovan.plexus.spring.condition.annotation.ConditionalOnMissingLibrary
 import com.jiovan.plexus.spring.condition.util.ConditionBecauseUtils;
 import com.jiovan.plexus.spring.condition.util.ConditionLibraryUtils;
 import com.jiovan.plexus.spring.condition.util.ConditionOutcomeUtils;
-import lombok.extern.slf4j.Slf4j;
 
 
 /**
@@ -45,7 +44,6 @@ import lombok.extern.slf4j.Slf4j;
  * @author David Hsing
  */
 @Order(value = Ordered.LOWEST_PRECEDENCE - 1000)
-@Slf4j
 @SuppressWarnings("unused")
 public class OnMissingLibraryCondition extends SpringBootCondition {
     private static final Class<? extends Annotation> annotation = ConditionalOnMissingLibrary.class;

@@ -34,7 +34,6 @@ import org.springframework.util.CollectionUtils;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnLibrary;
 import com.jiovan.plexus.spring.condition.util.ConditionBecauseUtils;
 import com.jiovan.plexus.spring.condition.util.ConditionLibraryUtils;
-import lombok.extern.slf4j.Slf4j;
 
 
 /**
@@ -45,7 +44,6 @@ import lombok.extern.slf4j.Slf4j;
  * @see "https://stackoverflow.com/questions/1007861/how-do-i-get-a-list-of-jni-libraries-which-are-loaded"
  */
 @Order(value = Ordered.LOWEST_PRECEDENCE - 1000)
-@Slf4j
 @SuppressWarnings("unused")
 public class OnLibraryCondition extends SpringBootCondition {
     private static final Class<? extends Annotation> annotation = ConditionalOnLibrary.class;

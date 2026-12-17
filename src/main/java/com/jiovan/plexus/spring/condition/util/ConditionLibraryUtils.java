@@ -43,7 +43,7 @@ public abstract class ConditionLibraryUtils {
      * @param attributeName the name of the annotation attribute being checked
      * @param classLoader the class loader whose loaded libraries are inspected
      * @param libraryName the expected library name or regular expression
-     * @param caseSensitive whether the comparison is case sensitive
+     * @param caseSensitive whether the comparison is case-sensitive
      * @param regex whether the expected value is a regular expression
      *
      * @return an outcome indicating whether any loaded library matches the expected value
