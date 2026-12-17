@@ -38,11 +38,11 @@ import com.jiovan.plexus.spring.condition.evaluation.OnFileCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnFile {
     /**
-     * The string representation of pathname
+     * The pathname of the file or directory to check
      *
      * @return the expected pathname
      */
-    String pathname();
+    String value();
 
     /**
      * Specify if the evaluation should match if the pathname is a folder (true) or a file (false)

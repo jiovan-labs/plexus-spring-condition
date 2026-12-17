@@ -38,11 +38,11 @@ import com.jiovan.plexus.spring.condition.evaluation.OnMissingHostnameCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnMissingHostname {
     /**
-     * The string representation of the expected hostname
+     * The hostname to match against the local host name
      *
      * @return the expected hostname
      */
-    String hostname();
+    String value();
 
     /**
      * Specify if the hostname is case-sensitive

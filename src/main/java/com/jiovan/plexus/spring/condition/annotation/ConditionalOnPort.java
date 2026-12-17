@@ -38,9 +38,9 @@ import com.jiovan.plexus.spring.condition.evaluation.OnPortCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnPort {
     /**
-     * The string representation of the expected port
+     * The port number to check
      *
      * @return the expected port
      */
-    int port();
+    int value();
 }

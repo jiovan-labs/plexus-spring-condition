@@ -62,9 +62,9 @@ public class OnPortCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        Integer expectPort = attributes.getNumber("port");    // $NON-NLS-1$
+        Integer expectPort = attributes.getNumber("value");    // $NON-NLS-1$
         if (NumberUtilsWraps.isNotPositive(expectPort)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute("port")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute("value")));    // $NON-NLS-1$
         }
         Integer actualPort = ApplicationEnvironmentWraps.getLocalServerPort(context.getEnvironment());
         String quotation = StringUtilsWraps.quoteDouble(Objects.toString(actualPort));

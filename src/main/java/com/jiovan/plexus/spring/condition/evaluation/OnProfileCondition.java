@@ -27,16 +27,17 @@ import org.springframework.context.annotation.ConditionContext;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.AnnotationAttributes;
 import org.springframework.core.annotation.Order;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.util.CollectionUtils;
 import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
-import com.jiovan.plexus.spring.condition.annotation.ConditionalOnActiveProfile;
+import com.jiovan.plexus.spring.condition.annotation.ConditionalOnProfile;
 import com.jiovan.plexus.spring.condition.util.ConditionBecauseUtils;
-import com.jiovan.plexus.spring.toolkit.util.ApplicationEnvironmentWraps;
 
 
 /**
- * Condition being active when matching the profile
+ * Condition being active when matching the profile expression
  *
  * @author David Hsing
  *
@@ -44,11 +45,11 @@ import com.jiovan.plexus.spring.toolkit.util.ApplicationEnvironmentWraps;
  */
 @Order(value = Ordered.LOWEST_PRECEDENCE - 1000)
 @SuppressWarnings("unused")
-public class OnActiveProfileCondition extends SpringBootCondition {
-    private static final Class<? extends Annotation> annotation = ConditionalOnActiveProfile.class;
+public class OnProfileCondition extends SpringBootCondition {
+    private static final Class<? extends Annotation> annotation = ConditionalOnProfile.class;
 
     /**
-     * Determines whether the condition declared by {@link ConditionalOnActiveProfile} matches the given metadata.
+     * Determines whether the condition declared by {@link ConditionalOnProfile} matches the given metadata.
      *
      * @param context the condition context providing the environment and bean factory
      * @param metadata the metadata of the annotated class or method being evaluated
@@ -63,12 +64,25 @@ public class OnActiveProfileCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String profile = context.getEnvironment().resolvePlaceholders(attributes.getString("profile"));    // $NON-NLS-1$
+        String profile = attributes.getString("value");    // $NON-NLS-1$
         if (StringUtils.isBlank(profile)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("profile")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("value")));    // $NON-NLS-1$
         }
         boolean caseSensitive = attributes.getBoolean("caseSensitive");    // $NON-NLS-1$
-        boolean matched = caseSensitive ? ApplicationEnvironmentWraps.containsActiveProfile(context.getEnvironment(), profile) : ApplicationEnvironmentWraps.containsActiveProfileIgnoreCase(context.getEnvironment(), profile);
+        boolean matched;
+        try {
+            Environment environment = context.getEnvironment();
+            if (caseSensitive) {
+                matched = environment.matchesProfiles(profile);
+            } else {
+                String[] activeProfiles = environment.getActiveProfiles();
+                String[] defaultProfiles = environment.getDefaultProfiles();
+                matched = Profiles.of(profile).matches(candidate -> StringUtilsWraps.equalsAnyIgnoreCase(candidate, activeProfiles)
+                    || (activeProfiles.length == 0 && StringUtilsWraps.equalsAnyIgnoreCase(candidate, defaultProfiles)));
+            }
+        } catch (Exception ignored) {
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute("value")));    // $NON-NLS-1$
+        }
         String quotation = StringUtilsWraps.quoteDouble(profile);
         return matched ? ConditionOutcome.match(builder.available(quotation)) : ConditionOutcome.noMatch(builder.notAvailable(quotation));
     }

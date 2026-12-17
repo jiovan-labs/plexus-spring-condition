@@ -62,9 +62,9 @@ public class OnFileCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String pathname = context.getEnvironment().resolvePlaceholders(attributes.getString("pathname"));    // $NON-NLS-1$
+        String pathname = context.getEnvironment().resolvePlaceholders(attributes.getString("value"));    // $NON-NLS-1$
         if (StringUtils.isBlank(pathname)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("pathname")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("value")));    // $NON-NLS-1$
         }
         boolean directory = attributes.getBoolean("directory");    // $NON-NLS-1$
         File target = new File(pathname);

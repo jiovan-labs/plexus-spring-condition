@@ -23,24 +23,34 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import org.springframework.context.annotation.Conditional;
-import com.jiovan.plexus.spring.condition.evaluation.OnAnyActiveProfilesCondition;
+import com.jiovan.plexus.spring.condition.evaluation.OnProfileCondition;
 
 
 /**
- * Annotation being active when matching any of the {@link ConditionalOnActiveProfile}
+ * Annotation being active when matching the profile expression
  *
  * @author David Hsing
+ *
+ * @see org.springframework.context.annotation.Profile
+ * @see org.springframework.core.env.Profiles#of(String...)
  */
 @Target(value = {ElementType.TYPE, ElementType.METHOD})
 @Retention(value = RetentionPolicy.RUNTIME)
 @Documented
-@Conditional(value = OnAnyActiveProfilesCondition.class)
+@Conditional(value = OnProfileCondition.class)
 @SuppressWarnings("unused")
-public @interface ConditionalOnAnyActiveProfiles {
+public @interface ConditionalOnProfile {
     /**
-     * The nested {@link ConditionalOnActiveProfile} conditions of which at least one must match.
+     * The profile expression to evaluate, for example {@code prd} or {@code prd &amp; uat}
      *
-     * @return the nested conditions to evaluate
+     * @return the expected profile expression
      */
-    ConditionalOnActiveProfile[] value();
+    String value();
+
+    /**
+     * Specify if the profile names in the expression are case-sensitive
+     *
+     * @return whether the profile names are case-sensitive or not
+     */
+    boolean caseSensitive() default false;
 }

@@ -38,13 +38,13 @@ import com.jiovan.plexus.spring.condition.evaluation.OnMissingLibraryCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnMissingLibrary {
     /**
-     * The string representation of loaded library name
+     * The name of the loaded library to check
      * <p>
      * Not including the extension
      *
      * @return the expected library name
      */
-    String library();
+    String value();
 
     /**
      * Specify if the library name is case-sensitive

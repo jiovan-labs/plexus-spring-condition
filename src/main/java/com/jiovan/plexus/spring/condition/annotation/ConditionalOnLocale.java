@@ -38,9 +38,9 @@ import com.jiovan.plexus.spring.condition.evaluation.OnLocaleCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnLocale {
     /**
-     * The locale that may be present, case-insensitive
+     * The locale language tag to match, case-insensitive
      *
-     * @return the locale that may be present, case-insensitive
+     * @return the expected locale language tag
      */
-    String languageTag();
+    String value();
 }

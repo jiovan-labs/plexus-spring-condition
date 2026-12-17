@@ -38,9 +38,9 @@ import com.jiovan.plexus.spring.condition.evaluation.OnMissingLocaleCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnMissingLocale {
     /**
-     * The locales that may not be present, case-insensitive
+     * The locale language tags that must not be present, case-insensitive
      *
-     * @return the locales that may not be present, case-insensitive
+     * @return the expected locale language tags
      */
-    String[] languageTag();
+    String[] value();
 }

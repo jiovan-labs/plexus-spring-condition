@@ -38,9 +38,9 @@ import com.jiovan.plexus.spring.condition.evaluation.OnMissingEnvironmentConditi
 @SuppressWarnings("unused")
 public @interface ConditionalOnMissingEnvironment {
     /**
-     * Returns the name of the system environment
+     * The name of the operating system environment variable
      *
-     * @return the name of the system environment
+     * @return the name of the environment variable
      */
-    String environment();
+    String name();
 }

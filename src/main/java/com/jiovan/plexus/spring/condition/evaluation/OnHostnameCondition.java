@@ -61,12 +61,12 @@ public class OnHostnameCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String hostname = attributes.getString("hostname");    // $NON-NLS-1$
+        String hostname = attributes.getString("value");    // $NON-NLS-1$
         if (StringUtils.isBlank(hostname)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("hostname")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("value")));    // $NON-NLS-1$
         }
         boolean caseSensitive = attributes.getBoolean("caseSensitive");    // $NON-NLS-1$
         boolean regex = attributes.getBoolean("regex");    // $NON-NLS-1$
-        return ConditionHostnameUtils.matchHostname(annotation, "hostname", hostname, caseSensitive, regex);    // $NON-NLS-1$
+        return ConditionHostnameUtils.matchHostname(annotation, "value", hostname, caseSensitive, regex);    // $NON-NLS-1$
     }
 }

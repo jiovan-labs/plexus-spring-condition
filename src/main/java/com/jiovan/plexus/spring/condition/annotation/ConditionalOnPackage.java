@@ -38,11 +38,11 @@ import com.jiovan.plexus.spring.condition.evaluation.OnPackageCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnPackage {
     /**
-     * The string representation of loaded package names
+     * The package names to check
      * <p>
      * Matched when all the package names are matching
      *
      * @return the expected package names
      */
-    String[] packet();
+    String[] value();
 }

@@ -63,9 +63,9 @@ public class OnMissingLocaleCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String[] languageTags = attributes.getStringArray("languageTag");    // $NON-NLS-1$
+        String[] languageTags = attributes.getStringArray("value");    // $NON-NLS-1$
         if (ArrayUtils.isEmpty(languageTags)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("languageTag")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("value")));    // $NON-NLS-1$
         }
         boolean unmatched = !StringUtilsWraps.equalsAnyIgnoreCase(Locale.getDefault().toLanguageTag(), languageTags);
         String delimited = String.format("[%s]", org.springframework.util.StringUtils.arrayToCommaDelimitedString(languageTags));    // $NON-NLS-1$

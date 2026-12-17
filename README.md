@@ -18,7 +18,6 @@ Jiovan plexus-spring-condition is a package of powerful condition annotations fo
 ```
 
 - General conditions:
-  - @ConditionalOnActiveProfile
   - @ConditionalOnAnnotation
   - @ConditionalOnEnvironment
   - @ConditionalOnFile
@@ -32,6 +31,7 @@ Jiovan plexus-spring-condition is a package of powerful condition annotations fo
   - @ConditionalOnMultipleCandidates
   - @ConditionalOnPackage
   - @ConditionalOnPort
+  - @ConditionalOnProfile
   - @ConditionalOnPropertyPrefix
   - @ConditionalOnUnixOs
   - @ConditionalOnWindowsOs
@@ -71,7 +71,6 @@ Jiovan plexus-spring-condition is a package of powerful condition annotations fo
   - @ConditionalOnMissingAllProperties
 
 - Combination of any conditions:
-  - @ConditionalOnAnyActiveProfiles
   - @ConditionalOnAnyAnnotations
   - @ConditionalOnAnyBeans
   - @ConditionalOnAnyBooleanProperties
@@ -85,6 +84,7 @@ Jiovan plexus-spring-condition is a package of powerful condition annotations fo
   - @ConditionalOnAnyLocales
   - @ConditionalOnAnyPackages
   - @ConditionalOnAnyPorts
+  - @ConditionalOnAnyProfiles
   - @ConditionalOnAnyProperties
   - @ConditionalOnAnyPropertyPrefixes
   - @ConditionalOnAnyResources

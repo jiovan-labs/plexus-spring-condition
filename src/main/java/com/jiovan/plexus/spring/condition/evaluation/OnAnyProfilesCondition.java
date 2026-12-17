@@ -19,16 +19,16 @@ package com.jiovan.plexus.spring.condition.evaluation;
 
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
-import com.jiovan.plexus.spring.condition.annotation.ConditionalOnActiveProfile;
-import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyActiveProfiles;
+import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyProfiles;
+import com.jiovan.plexus.spring.condition.annotation.ConditionalOnProfile;
 
 
 /**
- * Condition being active when matching any of the {@link com.jiovan.plexus.spring.condition.annotation.ConditionalOnActiveProfile}
+ * Condition being active when matching any of the {@link ConditionalOnProfile}
  *
  * @author David Hsing
  */
 @Order(value = Ordered.LOWEST_PRECEDENCE - 1000)
 @SuppressWarnings("unused")
-public class OnAnyActiveProfilesCondition extends AbstractMatchAnyCondition<ConditionalOnAnyActiveProfiles, ConditionalOnActiveProfile> {
+public class OnAnyProfilesCondition extends AbstractMatchAnyCondition<ConditionalOnAnyProfiles, ConditionalOnProfile> {
 }

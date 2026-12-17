@@ -62,9 +62,9 @@ public class OnMissingPackageCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String[] packet = attributes.getStringArray("packet");    // $NON-NLS-1$
+        String[] packet = attributes.getStringArray("value");    // $NON-NLS-1$
         if (ArrayUtils.isEmpty(packet)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("packet")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("value")));    // $NON-NLS-1$
         }
         boolean unmatched = !PackagePlainWraps.existsAnyPackages(packet);
         String delimited = String.format("[%s]", StringUtils.arrayToCommaDelimitedString(packet));    // $NON-NLS-1$

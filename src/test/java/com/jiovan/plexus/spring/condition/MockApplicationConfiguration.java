@@ -24,17 +24,18 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClas
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
-import com.jiovan.plexus.spring.condition.annotation.ConditionalOnActiveProfile;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAllBooleanProperties;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAllClasses;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAllExpressions;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAllProperties;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyClasses;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyExpressions;
+import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyProfiles;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyProperties;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnMissingAllClasses;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnMissingAllProperties;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnMissingProperty;
+import com.jiovan.plexus.spring.condition.annotation.ConditionalOnProfile;
 
 
 @TestConfiguration
@@ -55,8 +56,13 @@ class MockApplicationConfiguration {
     static final String CONDITIONAL_ON_CLASSES_BEAN = "conditionalOnClassesBean";    // $NON-NLS-1$
     static final String CONDITIONAL_ON_MISSING_ALL_CLASSES_BEAN = "conditionalOnMissingAllClassesBean";    // $NON-NLS-1$
     static final String CONDITIONAL_ON_CLASSES_MISMATCH_BEAN = "conditionalOnClassesMismatchBean";    // $NON-NLS-1$
-    static final String CONDITIONAL_ON_ACTIVE_PROFILE_BEAN = "conditionalOnActiveProfileBean";    // $NON-NLS-1$
-    static final String CONDITIONAL_ON_ACTIVE_PROFILE_MISMATCH_BEAN = "conditionalOnActiveProfileMismatchBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_PROFILE_BEAN = "conditionalOnProfileBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_PROFILE_EXPRESSION_BEAN = "conditionalOnProfileExpressionBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_PROFILE_MISMATCH_BEAN = "conditionalOnProfileMismatchBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_PROFILE_CASE_SENSITIVE_BEAN = "conditionalOnProfileCaseSensitiveBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_PROFILE_ILLEGAL_BEAN = "conditionalOnProfileIllegalBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_ANY_PROFILES_BEAN = "conditionalOnAnyProfilesBean";    // $NON-NLS-1$
+    static final String CONDITIONAL_ON_ANY_PROFILES_MISMATCH_BEAN = "conditionalOnAnyProfilesMismatchBean";    // $NON-NLS-1$
 
     @Bean(name = CONDITIONAL_ON_ALL_CLASSES_BEAN)
     @ConditionalOnAllClasses(value = {
@@ -140,8 +146,8 @@ class MockApplicationConfiguration {
 
     @Bean(name = CONDITIONAL_ON_ALL_EXPRESSIONS_BEAN)
     @ConditionalOnAllExpressions(value = {
-        @ConditionalOnExpression("${mock.condition.enabled:false}"),
-        @ConditionalOnExpression("'${mock.condition.mode:}' == 'on'")
+        @ConditionalOnExpression(value = "${mock.condition.enabled:false}"),
+        @ConditionalOnExpression(value = "'${mock.condition.mode:}' == 'on'")
     })
     public TestingStruct conditionalOnAllExpressions() {
         return new TestingStruct();
@@ -149,8 +155,8 @@ class MockApplicationConfiguration {
 
     @Bean(name = CONDITIONAL_ON_ALL_EXPRESSIONS_MISMATCH_BEAN)
     @ConditionalOnAllExpressions(value = {
-        @ConditionalOnExpression("${mock.condition.enabled:false}"),
-        @ConditionalOnExpression("${mock.condition.disabled:false}")
+        @ConditionalOnExpression(value = "${mock.condition.enabled:false}"),
+        @ConditionalOnExpression(value = "${mock.condition.disabled:false}")
     })
     public TestingStruct conditionalOnAllExpressionsMismatch() {
         return new TestingStruct();
@@ -158,8 +164,8 @@ class MockApplicationConfiguration {
 
     @Bean(name = CONDITIONAL_ON_ANY_EXPRESSIONS_BEAN)
     @ConditionalOnAnyExpressions(value = {
-        @ConditionalOnExpression("${mock.condition.absent:false}"),
-        @ConditionalOnExpression("'${mock.condition.mode:}' == 'on'")
+        @ConditionalOnExpression(value = "${mock.condition.absent:false}"),
+        @ConditionalOnExpression(value = "'${mock.condition.mode:}' == 'on'")
     })
     public TestingStruct conditionalOnAnyExpressions() {
         return new TestingStruct();
@@ -167,8 +173,8 @@ class MockApplicationConfiguration {
 
     @Bean(name = CONDITIONAL_ON_ANY_EXPRESSIONS_MISMATCH_BEAN)
     @ConditionalOnAnyExpressions(value = {
-        @ConditionalOnExpression("${mock.condition.absent:false}"),
-        @ConditionalOnExpression("${mock.condition.disabled:false}")
+        @ConditionalOnExpression(value = "${mock.condition.absent:false}"),
+        @ConditionalOnExpression(value = "${mock.condition.disabled:false}")
     })
     public TestingStruct conditionalOnAnyExpressionsMismatch() {
         return new TestingStruct();
@@ -185,8 +191,8 @@ class MockApplicationConfiguration {
 
     @Bean(name = CONDITIONAL_ON_MISSING_ALL_CLASSES_BEAN)
     @ConditionalOnMissingAllClasses(value = {
-        @ConditionalOnMissingClass("no.such.First"),
-        @ConditionalOnMissingClass("no.such.Second")
+        @ConditionalOnMissingClass(value = "no.such.First"),
+        @ConditionalOnMissingClass(value = "no.such.Second")
     })
     public TestingStruct conditionalOnMissingAllClasses() {
         return new TestingStruct();
@@ -194,22 +200,58 @@ class MockApplicationConfiguration {
 
     @Bean(name = CONDITIONAL_ON_CLASSES_MISMATCH_BEAN)
     @ConditionalOnMissingAllClasses(value = {
-        @ConditionalOnMissingClass("no.such.First"),
-        @ConditionalOnMissingClass("org.springframework.boot.SpringApplication")
+        @ConditionalOnMissingClass(value = "no.such.First"),
+        @ConditionalOnMissingClass(value = "org.springframework.boot.SpringApplication")
     })
     public TestingStruct conditionalOnClassesMismatch() {
         return new TestingStruct();
     }
 
-    @Bean(name = CONDITIONAL_ON_ACTIVE_PROFILE_BEAN)
-    @ConditionalOnActiveProfile(profile = "MOCK")
-    public TestingStruct conditionalOnActiveProfile() {
+    @Bean(name = CONDITIONAL_ON_PROFILE_BEAN)
+    @ConditionalOnProfile(value = "MOCK")
+    public TestingStruct conditionalOnProfile() {
         return new TestingStruct();
     }
 
-    @Bean(name = CONDITIONAL_ON_ACTIVE_PROFILE_MISMATCH_BEAN)
-    @ConditionalOnActiveProfile(profile = "prd")
-    public TestingStruct conditionalOnActiveProfileMismatch() {
+    @Bean(name = CONDITIONAL_ON_PROFILE_EXPRESSION_BEAN)
+    @ConditionalOnProfile(value = "mock & !prd")
+    public TestingStruct conditionalOnProfileExpression() {
+        return new TestingStruct();
+    }
+
+    @Bean(name = CONDITIONAL_ON_PROFILE_MISMATCH_BEAN)
+    @ConditionalOnProfile(value = "mock & prd")
+    public TestingStruct conditionalOnProfileMismatch() {
+        return new TestingStruct();
+    }
+
+    @Bean(name = CONDITIONAL_ON_PROFILE_CASE_SENSITIVE_BEAN)
+    @ConditionalOnProfile(value = "MOCK", caseSensitive = true)
+    public TestingStruct conditionalOnProfileCaseSensitive() {
+        return new TestingStruct();
+    }
+
+    @Bean(name = CONDITIONAL_ON_PROFILE_ILLEGAL_BEAN)
+    @ConditionalOnProfile(value = "&")
+    public TestingStruct conditionalOnProfileIllegal() {
+        return new TestingStruct();
+    }
+
+    @Bean(name = CONDITIONAL_ON_ANY_PROFILES_BEAN)
+    @ConditionalOnAnyProfiles(value = {
+        @ConditionalOnProfile(value = "prd"),
+        @ConditionalOnProfile(value = "!uat")
+    })
+    public TestingStruct conditionalOnAnyProfiles() {
+        return new TestingStruct();
+    }
+
+    @Bean(name = CONDITIONAL_ON_ANY_PROFILES_MISMATCH_BEAN)
+    @ConditionalOnAnyProfiles(value = {
+        @ConditionalOnProfile(value = "prd"),
+        @ConditionalOnProfile(value = "uat")
+    })
+    public TestingStruct conditionalOnAnyProfilesMismatch() {
         return new TestingStruct();
     }
 

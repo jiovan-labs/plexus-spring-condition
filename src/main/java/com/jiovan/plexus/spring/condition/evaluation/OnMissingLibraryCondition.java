@@ -67,16 +67,16 @@ public class OnMissingLibraryCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String library = attributes.getString("library");    // $NON-NLS-1$
+        String library = attributes.getString("value");    // $NON-NLS-1$
         if (StringUtils.isBlank(library)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("library")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("value")));    // $NON-NLS-1$
         }
         boolean caseSensitive = attributes.getBoolean("caseSensitive");    // $NON-NLS-1$
         boolean regex = attributes.getBoolean("regex");    // $NON-NLS-1$
         if (regex && !RegexUtilsWraps.isCompilable(library)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute("library")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute("value")));    // $NON-NLS-1$
         }
         ClassLoader classLoader = ObjectUtils.getIfNull(context.getClassLoader(), ClassUtils.getDefaultClassLoader());
-        return ConditionOutcomeUtils.inverse(ConditionLibraryUtils.matchLibraryName(annotation, "library", classLoader, library, caseSensitive, regex));    // $NON-NLS-1$
+        return ConditionOutcomeUtils.inverse(ConditionLibraryUtils.matchLibraryName(annotation, "value", classLoader, library, caseSensitive, regex));    // $NON-NLS-1$
     }
 }

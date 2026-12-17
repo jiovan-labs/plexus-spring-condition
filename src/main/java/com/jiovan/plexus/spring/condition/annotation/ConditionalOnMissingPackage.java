@@ -38,11 +38,11 @@ import com.jiovan.plexus.spring.condition.evaluation.OnMissingPackageCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnMissingPackage {
     /**
-     * The string representation of unloaded package names
+     * The package names that must not be loaded
      * <p>
      * Matched when all the package names are missing
      *
      * @return the expected package names
      */
-    String[] packet();
+    String[] value();
 }

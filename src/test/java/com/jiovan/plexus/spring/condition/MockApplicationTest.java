@@ -87,9 +87,18 @@ class MockApplicationTest {
     }
 
     @Test
-    void conditionalOnActiveProfile() {
-        assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_ACTIVE_PROFILE_BEAN);
-        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_ACTIVE_PROFILE_MISMATCH_BEAN);
+    void conditionalOnProfile() {
+        assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_PROFILE_BEAN);
+        assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_PROFILE_EXPRESSION_BEAN);
+        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_PROFILE_MISMATCH_BEAN);
+        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_PROFILE_CASE_SENSITIVE_BEAN);
+        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_PROFILE_ILLEGAL_BEAN);
+    }
+
+    @Test
+    void conditionalOnAnyProfiles() {
+        assertBeanPresent(MockApplicationConfiguration.CONDITIONAL_ON_ANY_PROFILES_BEAN);
+        assertBeanAbsent(MockApplicationConfiguration.CONDITIONAL_ON_ANY_PROFILES_MISMATCH_BEAN);
     }
 
     private void assertBeanPresent(String beanName) {

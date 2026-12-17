@@ -61,13 +61,13 @@ public class OnEnvironmentCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String environment = attributes.getString("environment");    // $NON-NLS-1$
+        String environment = attributes.getString("name");    // $NON-NLS-1$
         if (StringUtils.isBlank(environment)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("environment")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("name")));    // $NON-NLS-1$
         }
         String havingValue = attributes.getString("havingValue");    // $NON-NLS-1$
         boolean caseSensitive = attributes.getBoolean("caseSensitive");    // $NON-NLS-1$
         boolean regex = attributes.getBoolean("regex");    // $NON-NLS-1$
-        return ConditionEnvironmentUtils.matchEnvironment(ConditionalOnEnvironment.class, "environment", environment, havingValue, caseSensitive, regex);    // $NON-NLS-1$
+        return ConditionEnvironmentUtils.matchEnvironment(ConditionalOnEnvironment.class, "name", environment, havingValue, caseSensitive, regex);    // $NON-NLS-1$
     }
 }

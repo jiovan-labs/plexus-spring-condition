@@ -62,9 +62,9 @@ public class OnMissingEnvironmentCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String environment = attributes.getString("environment");    // $NON-NLS-1$
+        String environment = attributes.getString("name");    // $NON-NLS-1$
         if (StringUtils.isBlank(environment)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("environment")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("name")));    // $NON-NLS-1$
         }
         String quotation = StringUtilsWraps.quoteDouble(environment);
         boolean unmatched = !SystemUtilsWraps.existsVariable(environment);

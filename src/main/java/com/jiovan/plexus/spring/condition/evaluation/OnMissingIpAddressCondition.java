@@ -63,14 +63,14 @@ public class OnMissingIpAddressCondition extends SpringBootCondition {
         if (CollectionUtils.isEmpty(attributes)) {
             return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.emptyAttributes(annotation)));
         }
-        String address = attributes.getString("address");    // $NON-NLS-1$
+        String address = attributes.getString("value");    // $NON-NLS-1$
         if (StringUtils.isBlank(address)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("address")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.missingAttribute("value")));    // $NON-NLS-1$
         }
         boolean regex = attributes.getBoolean("regex");    // $NON-NLS-1$
         if (regex && !RegexUtilsWraps.isCompilable(address)) {
-            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute("address")));    // $NON-NLS-1$
+            return ConditionOutcome.noMatch(builder.because(ConditionBecauseUtils.illegalAttribute("value")));    // $NON-NLS-1$
         }
-        return ConditionOutcomeUtils.inverse(ConditionIpAddressUtils.matchIpAddress(annotation, "address", address, regex));    // $NON-NLS-1$
+        return ConditionOutcomeUtils.inverse(ConditionIpAddressUtils.matchIpAddress(annotation, "value", address, regex));    // $NON-NLS-1$
     }
 }

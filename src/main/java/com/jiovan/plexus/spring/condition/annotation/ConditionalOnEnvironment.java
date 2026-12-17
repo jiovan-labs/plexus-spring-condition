@@ -39,11 +39,11 @@ import com.jiovan.plexus.spring.condition.evaluation.OnEnvironmentCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnEnvironment {
     /**
-     * Returns the name of the system environment
+     * The name of the operating system environment variable
      *
-     * @return the name of the system environment
+     * @return the name of the environment variable
      */
-    String environment();
+    String name();
 
     /**
      * The string representation of the expected value for the environment

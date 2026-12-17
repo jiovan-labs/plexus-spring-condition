@@ -38,11 +38,11 @@ import com.jiovan.plexus.spring.condition.evaluation.OnMacAddressCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnMacAddress {
     /**
-     * The string representation of the expected mac address
+     * The MAC address to match against the local MAC addresses
      *
-     * @return the expected mac address
+     * @return the expected MAC address
      */
-    String address();
+    String value();
 
     /**
      * Specify if the mac address is a regular expression

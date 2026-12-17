@@ -38,11 +38,11 @@ import com.jiovan.plexus.spring.condition.evaluation.OnIpAddressCondition;
 @SuppressWarnings("unused")
 public @interface ConditionalOnIpAddress {
     /**
-     * The string representation of the expected ip address
+     * The IP address to match against the local IP address
      *
-     * @return the expected ip address
+     * @return the expected IP address
      */
-    String address();
+    String value();
 
     /**
      * Specify if the ip address is a regular expression

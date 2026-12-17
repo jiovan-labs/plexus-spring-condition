@@ -18,7 +18,6 @@
 ```
 
 - 通用條件：
-  - @ConditionalOnActiveProfile
   - @ConditionalOnAnnotation
   - @ConditionalOnEnvironment
   - @ConditionalOnFile
@@ -32,6 +31,7 @@
   - @ConditionalOnMultipleCandidates
   - @ConditionalOnPackage
   - @ConditionalOnPort
+  - @ConditionalOnProfile
   - @ConditionalOnPropertyPrefix
   - @ConditionalOnUnixOs
   - @ConditionalOnWindowsOs
@@ -71,7 +71,6 @@
   - @ConditionalOnMissingAllProperties
 
 - 任一條件的組合：
-  - @ConditionalOnAnyActiveProfiles
   - @ConditionalOnAnyAnnotations
   - @ConditionalOnAnyBeans
   - @ConditionalOnAnyBooleanProperties
@@ -85,6 +84,7 @@
   - @ConditionalOnAnyLocales
   - @ConditionalOnAnyPackages
   - @ConditionalOnAnyPorts
+  - @ConditionalOnAnyProfiles
   - @ConditionalOnAnyProperties
   - @ConditionalOnAnyPropertyPrefixes
   - @ConditionalOnAnyResources
