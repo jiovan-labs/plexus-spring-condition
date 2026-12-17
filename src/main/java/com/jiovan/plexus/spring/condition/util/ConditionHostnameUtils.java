@@ -28,7 +28,7 @@ import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 
 
 /**
- * Utilities for evaluator hostname
+ * Utilities for evaluation hostname
  *
  * @author David Hsing
  */

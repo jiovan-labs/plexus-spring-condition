@@ -42,7 +42,7 @@ import org.springframework.context.annotation.Conditional;
 @SuppressWarnings("unused")
 public @interface ConditionalOnMultipleCandidates {
     /**
-     * The class type of bean that should be checked. The evaluator matches if a bean of the class specified
+     * The class type of bean that should be checked. The evaluation matches if a bean of the class specified
      * is contained in the {@link org.springframework.beans.factory.BeanFactory} and a primary candidate exists in case of multiple instances
      * <p>
      * This attribute may <strong>not</strong> be used in conjunction with {@link #type()}, but it may be used instead of {@link #type()}
@@ -53,7 +53,7 @@ public @interface ConditionalOnMultipleCandidates {
     Class<?> value() default Object.class;
 
     /**
-     * The class type name of bean that should be checked. The evaluator matches if a bean of the class specified
+     * The class type name of bean that should be checked. The evaluation matches if a bean of the class specified
      * is contained in the {@link org.springframework.beans.factory.BeanFactory} and a primary candidate exists in case of multiple instances
      * <p>
      * This attribute may <strong>not</strong> be used in conjunction with {@link #value()}, but it may be used instead of {@link #value()}

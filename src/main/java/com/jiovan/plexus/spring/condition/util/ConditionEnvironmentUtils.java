@@ -29,7 +29,7 @@ import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 
 
 /**
- * Utilities for evaluator system environment
+ * Utilities for evaluation system environment
  *
  * @author David Hsing
  */

@@ -24,7 +24,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.context.annotation.Conditional;
-import com.jiovan.plexus.spring.condition.evaluator.OnEnvironmentCondition;
+import com.jiovan.plexus.spring.condition.evaluation.OnEnvironmentCondition;
 
 
 /**

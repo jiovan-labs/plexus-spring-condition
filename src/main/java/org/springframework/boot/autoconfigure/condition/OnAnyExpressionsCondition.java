@@ -20,7 +20,7 @@ package org.springframework.boot.autoconfigure.condition;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyExpressions;
-import com.jiovan.plexus.spring.condition.evaluator.AbstractMatchAnyCondition;
+import com.jiovan.plexus.spring.condition.evaluation.AbstractMatchAnyCondition;
 
 
 /**

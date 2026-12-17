@@ -33,7 +33,7 @@ import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 
 
 /**
- * Utilities for evaluator properties
+ * Utilities for evaluation properties
  *
  * @author David Hsing
  *
@@ -56,12 +56,12 @@ public abstract class ConditionPropertyUtils {
     }
 
     /**
-     * Return the extracted string list of evaluator annotation with 'prefix' and 'name' attributes, join with '.'
+     * Return the extracted string list of evaluation annotation with 'prefix' and 'name' attributes, join with '.'
      *
      * @param metadata The metadata of the {@link org.springframework.core.type.AnnotationMetadata class} or {@link org.springframework.core.type.MethodMetadata method} being checked
      * @param condition Annotation which has 'prefix' and 'name' attributes
      *
-     * @return The extracted string list of evaluator annotation with 'prefix' and 'name' attributes, join with '.'
+     * @return The extracted string list of evaluation annotation with 'prefix' and 'name' attributes, join with '.'
      */
     @Nullable
     public static List<String> getCompositePrefixNames(@Nullable AnnotatedTypeMetadata metadata, @Nullable String condition) {

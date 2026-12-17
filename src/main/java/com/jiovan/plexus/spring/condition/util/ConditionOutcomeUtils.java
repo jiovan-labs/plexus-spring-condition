@@ -22,7 +22,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionOutcome;
 
 
 /**
- * Utilities for evaluator outcomes
+ * Utilities for evaluation outcomes
  *
  * @author David Hsing
  */

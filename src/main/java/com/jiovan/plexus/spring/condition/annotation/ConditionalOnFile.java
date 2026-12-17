@@ -23,7 +23,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import org.springframework.context.annotation.Conditional;
-import com.jiovan.plexus.spring.condition.evaluator.OnFileCondition;
+import com.jiovan.plexus.spring.condition.evaluation.OnFileCondition;
 
 
 /**
@@ -45,7 +45,7 @@ public @interface ConditionalOnFile {
     String pathname();
 
     /**
-     * Specify if the evaluator should match if the pathname is a folder (true) or a file (false)
+     * Specify if the evaluation should match if the pathname is a folder (true) or a file (false)
      * This parameter is available only when {@code exists} is true
      *
      * @return should match if the pathname is a folder or a file

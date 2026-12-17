@@ -23,7 +23,7 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.util.CollectionUtils;
 import com.jiovan.plexus.spring.condition.annotation.ConditionalOnAnyBeans;
-import com.jiovan.plexus.spring.condition.evaluator.AbstractArrayWrapCondition;
+import com.jiovan.plexus.spring.condition.evaluation.AbstractArrayWrapCondition;
 
 
 /**

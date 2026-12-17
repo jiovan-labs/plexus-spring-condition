@@ -29,7 +29,7 @@ import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 
 
 /**
- * Utilities for evaluator mac address
+ * Utilities for evaluation mac address
  *
  * @author David Hsing
  */

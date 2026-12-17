@@ -23,7 +23,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import org.springframework.context.annotation.Conditional;
-import com.jiovan.plexus.spring.condition.evaluator.OnMissingAnyEnvironmentsCondition;
+import com.jiovan.plexus.spring.condition.evaluation.OnMissingAnyEnvironmentsCondition;
 
 
 /**

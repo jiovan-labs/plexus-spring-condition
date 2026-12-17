@@ -30,7 +30,7 @@ import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 
 
 /**
- * Utilities for evaluator library names
+ * Utilities for evaluation library names
  *
  * @author David Hsing
  */

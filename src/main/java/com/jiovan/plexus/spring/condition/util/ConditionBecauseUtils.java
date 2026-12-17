@@ -23,7 +23,7 @@ import org.springframework.util.ClassUtils;
 
 
 /**
- * Utilities for evaluator reasons
+ * Utilities for evaluation reasons
  *
  * @author David Hsing
  */
