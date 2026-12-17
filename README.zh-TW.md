@@ -19,10 +19,12 @@
 
 - 通用條件：
   - @ConditionalOnAnnotation
+  - @ConditionalOnDocker
   - @ConditionalOnEnvironment
   - @ConditionalOnFile
   - @ConditionalOnHostname
   - @ConditionalOnIpAddress
+  - @ConditionalOnKubernetes
   - @ConditionalOnLibrary
   - @ConditionalOnLinux
   - @ConditionalOnLocale
@@ -30,10 +32,12 @@
   - @ConditionalOnMacOs
   - @ConditionalOnMultipleCandidates
   - @ConditionalOnPackage
+  - @ConditionalOnPodman
   - @ConditionalOnPort
   - @ConditionalOnProfile
   - @ConditionalOnPropertyPrefix
   - @ConditionalOnUnixOs
+  - @ConditionalOnVirtualContainer
   - @ConditionalOnWindowsOs
 
 - 通用缺失條件：

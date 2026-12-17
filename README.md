@@ -19,10 +19,12 @@ Jiovan plexus-spring-condition is a package of powerful condition annotations fo
 
 - General conditions:
   - @ConditionalOnAnnotation
+  - @ConditionalOnDocker
   - @ConditionalOnEnvironment
   - @ConditionalOnFile
   - @ConditionalOnHostname
   - @ConditionalOnIpAddress
+  - @ConditionalOnKubernetes
   - @ConditionalOnLibrary
   - @ConditionalOnLinux
   - @ConditionalOnLocale
@@ -30,10 +32,12 @@ Jiovan plexus-spring-condition is a package of powerful condition annotations fo
   - @ConditionalOnMacOs
   - @ConditionalOnMultipleCandidates
   - @ConditionalOnPackage
+  - @ConditionalOnPodman
   - @ConditionalOnPort
   - @ConditionalOnProfile
   - @ConditionalOnPropertyPrefix
   - @ConditionalOnUnixOs
+  - @ConditionalOnVirtualContainer
   - @ConditionalOnWindowsOs
 
 - General missing conditions:
